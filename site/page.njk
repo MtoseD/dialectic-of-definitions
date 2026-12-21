@@ -1,0 +1,22 @@
+---
+pagination:
+  data: lexicon.textPages
+  size: 1
+  alias: p
+permalink: "{{ p.file }}"
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{% block body %}
+{% include "header.njk" %}
+<main id="inhalt" class="page text-page">
+  <article class="row">
+    <div class="label-col"></div>
+    <div class="text-col">
+      <h1 class="page-title">{{ p.title }}</h1>
+      <div class="prose page-prose">{{ p.html | safe }}</div>
+    </div>
+  </article>
+</main>
+{% include "footer.njk" %}
+{% endblock %}

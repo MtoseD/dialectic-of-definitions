@@ -1,0 +1,86 @@
+---
+pagination:
+  data: lexicon.homePages
+  size: 1
+  alias: p
+permalink: "{{ p.file }}"
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{% block body %}
+{% include "header.njk" %}
+<main id="inhalt" class="page home">
+  <section class="intro">
+    <h1 class="home-title">{{ p.t.site }}</h1>
+    <p class="tagline"><span class="tagline-part">{{ p.t.taglineParts[0] }}</span> <span class="tagline-part">{{ p.t.taglineParts[1] }}</span> <span class="tagline-by">{{ p.t.taglineParts[2] }}</span></p>
+  </section>
+
+  <section class="method-steps" aria-labelledby="method-heading">
+    <h2 id="method-heading" class="visually-hidden">{{ p.t.method.heading }}</h2>
+    <div class="steps">
+      <div class="step step-thesis">
+        <h3 class="label-title">{{ p.t.labels.thesis }}</h3>
+        <p>{{ p.t.method.thesis }}</p>
+      </div>
+      <div class="step step-antithesis">
+        <h3 class="label-title">{{ p.t.labels.antithesis }}</h3>
+        <p>{{ p.t.method.antithesis }}</p>
+      </div>
+      <div class="step step-synthesis">
+        <h3 class="label-title">{{ p.t.labels.synthesis }}</h3>
+        <p>{{ p.t.method.synthesis }}</p>
+      </div>
+    </div>
+    <p class="method-note">{{ p.t.method.note }}</p>
+  </section>
+
+  <section id="{{ p.anchors.search }}" class="search js-only" aria-labelledby="search-label">
+    <div role="search">
+      <label id="search-label" class="label-title" for="search-input">{{ p.t.search.label }}</label>
+      <input id="search-input" type="search" placeholder="{{ p.t.search.placeholder }}" aria-describedby="search-hint" autocomplete="off" spellcheck="false" enterkeyhint="search" data-index="/search-index.json">
+      <p id="search-hint" class="hint">{{ p.t.search.hint }}</p>
+    </div>
+  </section>
+
+  <section id="{{ p.anchors.terms }}" class="terms" aria-labelledby="terms-heading"
+    data-lang="{{ p.lang }}" data-kind-param="{{ p.t.index.kindParam }}" data-language-param="{{ p.t.index.languageParam }}"
+    data-zero="{{ p.t.search.zero }}" data-one="{{ p.t.search.one }}" data-many="{{ p.t.search.many }}">
+    <div class="terms-head">
+      <h2 id="terms-heading" class="section-title">{{ p.t.index.heading }}</h2>
+      <div class="filters js-only">
+        <p class="filter" role="group" aria-labelledby="filter-kind"><span id="filter-kind">{{ p.t.index.kind }}:</span>
+          <button type="button" data-filter="kind" data-value="" data-param="" aria-pressed="true">{{ p.t.index.all }}</button>
+          {%- for k in p.kinds %}<span aria-hidden="true"> · </span><button type="button" data-filter="kind" data-value="{{ k.key }}" data-param="{{ k.param }}" aria-pressed="false">{{ k.label }}</button>{% endfor %}
+        </p>
+        <p class="filter" role="group" aria-labelledby="filter-language"><span id="filter-language">{{ p.t.index.language }}:</span>
+          <button type="button" data-filter="language" data-value="" data-param="" aria-pressed="true">{{ p.t.index.all }}</button>
+          {%- for l in p.textLangs %}<span aria-hidden="true"> · </span><button type="button" data-filter="language" data-value="{{ l.key }}" data-param="{{ l.key }}" aria-pressed="false">{{ l.label }}</button>{% endfor %}
+        </p>
+      </div>
+    </div>
+
+    <nav class="az" aria-label="{{ p.t.index.letters }}">
+      {%- for l in p.letters -%}
+      {%- if l.href %}<a href="{{ l.href }}">{{ l.letter }}</a>{% else %}<span aria-hidden="true">{{ l.letter }}</span>{% endif -%}
+      {%- endfor -%}
+    </nav>
+
+    <p class="results-status" role="status" aria-live="polite"></p>
+    <ol class="results" hidden></ol>
+
+    <div class="groups">
+      {% for g in p.groups %}
+      <div class="group" id="{{ g.id }}">
+        <h3 class="letter">{{ g.letter }}</h3>
+        <ul>
+          {% for it in g.items %}
+          <li data-term="{{ it.folder }}" data-kind="{{ it.kind }}" data-langs="{{ it.langs }}"><a href="{{ it.href }}"><span class="term-title"{% if it.titleLang %} lang="{{ it.titleLang }}"{% endif %}>{{ it.title }}</span>{% if it.translation %} <span class="term-translation" lang="{{ it.translationLang }}">{{ it.translation }}</span>{% endif %}{% if it.only %} <span class="term-only">{{ it.only }}</span>{% endif %}{% if it.kindLabel %} <span class="term-kind">· {{ it.kindLabel }}</span>{% endif %}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% include "footer.njk" %}
+{% endblock %}

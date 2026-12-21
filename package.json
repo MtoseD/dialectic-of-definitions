@@ -1,0 +1,37 @@
+{
+  "name": "dialectic-of-definitions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dialektik der Definitionen · Dialectic of Definitions – a bilingual lexicon of political and philosophical terms by Mike Dätwyler.",
+  "license": "MIT",
+  "author": "Mike Dätwyler",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "new": "node scripts/new-term.js",
+    "dev": "node --watch-path=lib --watch-path=eleventy.config.js --watch-preserve-output node_modules/@11ty/eleventy/cmd.cjs --serve --quiet",
+    "check": "node scripts/check-content.js",
+    "build": "node scripts/clean.js && eleventy",
+    "test": "npm run test:unit && npm run test:html && npm run test:links && npm run test:size && npm run test:browser",
+    "test:unit": "node --test test/",
+    "test:html": "html-validate _site",
+    "test:links": "node scripts/check-links.js",
+    "test:size": "node scripts/check-size.js",
+    "test:browser": "node scripts/check-browser.js",
+    "images": "node scripts/make-images.js",
+    "browser": "puppeteer browsers install chrome"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "axe-core": "4.14.1",
+    "html-validate": "11.30.0",
+    "js-yaml": "5.6.1",
+    "markdown-it": "15.2.0",
+    "puppeteer": "26.3.0"
+  },
+  "allowScripts": {
+    "puppeteer": false
+  }
+}

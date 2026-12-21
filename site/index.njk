@@ -1,0 +1,23 @@
+---
+pagination:
+  data: lexicon.forward
+  size: 1
+  alias: p
+permalink: "{{ p.file }}"
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{# The home address forwards to /de/ or /en/ (forward.js); without
+   JavaScript it shows both choices. #}
+{% block scripts %}
+<script src="{{ '/assets/js/forward.js' | asset }}"></script>
+{% endblock %}
+{% block body %}
+<main id="inhalt" class="page minimal-page">
+  <h1 class="minimal-title"><span lang="de-CH">{{ p.de.site }}</span> <span class="sep" aria-hidden="true">·</span> <span lang="en-US">{{ p.en.site }}</span></h1>
+  <ul class="choices">
+    <li lang="de-CH"><a href="/de/" hreflang="de-CH" data-set-lang="de">Deutsch</a><span class="choice-note"> – {{ p.de.tagline }}</span></li>
+    <li lang="en-US"><a href="/en/" hreflang="en-US" data-set-lang="en">English</a><span class="choice-note"> – {{ p.en.tagline }}</span></li>
+  </ul>
+</main>
+{% endblock %}

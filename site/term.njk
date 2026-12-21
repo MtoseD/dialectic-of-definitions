@@ -1,0 +1,124 @@
+---
+pagination:
+  data: lexicon.termPages
+  size: 1
+  alias: p
+permalink: "{{ p.file }}"
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{#
+  A term in the site language p.lang. When both texts exist, both are in the
+  page; data-show on the article says which one is visible (de, en or both)
+  and site.js changes it. Elements with data-for belong to one text; those
+  that also have data-single show only the site-language text in "both".
+#}
+{% macro variant(lang, single) %}{% if lang %} data-for="{{ lang }}"{% if single %} data-single{% endif %}{% endif %}{% endmacro %}
+{% block body %}
+{% include "header.njk" %}
+<main id="inhalt" class="page">
+  <p class="back"><a href="{{ p.nav.terms }}">{{ p.t.paging.back }}</a></p>
+  <article class="entry" data-site="{{ p.lang }}" data-show="{{ p.primary }}"{% if p.bilingual %} data-bilingual{% endif %}>
+    <header class="row entry-head">
+      <div class="label-col"></div>
+      <div class="text-col">
+        <h1 class="entry-title">{% for v in p.titles %}<span lang="{{ v.htmlLang }}"{{ variant(v.for, true) }}>{{ v.text }}</span>{% endfor %}</h1>
+        {% for v in p.translations %}
+        <p class="translation" lang="{{ v.htmlLang }}"{{ variant(v.for, true) }}>{{ v.text }}</p>
+        {% endfor %}
+        <div class="entry-meta">
+          {% for line in p.metaLines %}
+          <p class="meta"{{ variant(line.for, p.metaSame) }}><span class="meta-lang" lang="{{ line.htmlLang }}">{{ line.langName }}: </span>{{ line.text }}</p>
+          {% endfor %}
+          {% if p.only %}
+          <p class="meta only">{{ p.only }}</p>
+          {% endif %}
+          {% if p.bilingual %}
+          <p class="meta entry-switch js-only" role="group" aria-labelledby="entry-switch-label"><span id="entry-switch-label">{{ p.t.entry.label }}</span>
+            <button type="button" data-entry="de" aria-pressed="{{ 'true' if p.primary == 'de' else 'false' }}">DE</button><span aria-hidden="true"> · </span><button type="button" data-entry="en" aria-pressed="{{ 'true' if p.primary == 'en' else 'false' }}">EN</button><span aria-hidden="true"> · </span><button type="button" data-entry="both" aria-pressed="false">{{ p.t.entry.both }}</button>
+          </p>
+          <p class="meta entry-switch no-js">{{ p.t.entry.label }} <span class="current">{{ p.t.code }}</span> · <a href="{{ p.otherLink.href }}" hreflang="{{ p.otherLink.htmlLang }}">{{ p.otherLink.code }}</a></p>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    {% if p.bilingual %}
+    <div class="row lang-heads" aria-hidden="true">
+      <div class="label-col"></div>
+      <div class="text-col">{% for h in p.langHeads %}<p lang="{{ h.htmlLang }}">{{ h.name }}</p>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% for row in p.rows %}
+    <section class="row section section-{{ row.key }}" data-has="{{ row.has }}">
+      <div class="label-col">
+        {% for label in row.labels %}
+        <div class="label{% if label.rubric %} rubric{% endif %}"{{ variant(label.for, true) }}>
+          <h2 class="label-title">{{ label.text }}</h2>
+          {% if label.note %}<p class="label-note">{{ label.note }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="text-col">
+        {% for cell in row.cells %}
+        <div class="cell{% if cell.empty %} empty{% endif %}" lang="{{ cell.htmlLang }}"{% if cell.for %} data-for="{{ cell.for }}"{% endif %}>
+          {% if p.bilingual and not cell.empty %}<p class="cell-lang">{{ cell.langName }}</p>{% endif %}
+          {% if cell.quotes %}
+          {% for q in cell.quotes %}
+          <figure class="quote{% if cell.adopted %} adopted{% endif %}">
+            <blockquote>{{ q.html | safe }}</blockquote>
+            <figcaption>— {{ q.source | safe }}</figcaption>
+          </figure>
+          {% endfor %}
+          {% elif cell.html %}
+          <div class="prose{% if row.key == 'synthesis' %} synthesis-text{% endif %}">{{ cell.html | safe }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    {% if p.see.length %}
+    <section class="row see-also">
+      <div class="label-col"><h2 class="label-title">{{ p.t.labels.see }}</h2></div>
+      <div class="text-col">
+        <ul class="see-list">
+          {% for s in p.see %}
+          <li><a href="{{ s.href }}"{% if s.htmlLang %} lang="{{ s.htmlLang }}"{% endif %}>{{ s.text }}</a>{% if s.note %} <span class="see-note">{{ s.note }}</span>{% endif %}<span class="print-url"> ({{ s.print }})</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="row cite">
+      <div class="label-col"><h2 class="label-title">{{ p.t.labels.cite }}</h2></div>
+      <div class="text-col">
+        {% for c in p.citations %}
+        <div class="citation"{{ variant(c.for, true) }}>
+          {% if c.source %}<p class="cite-source" lang="{{ c.htmlLang }}">{{ c.source }}</p>{% endif %}
+          <p class="cite-text" lang="{{ c.htmlLang }}">{% if c.prefix %}<span class="cite-prefix">{{ c.prefix }}</span> {% endif %}<span class="cite-ref">{{ c.text }}</span></p>
+          <div class="cite-actions">
+            <button type="button" class="text-button js-only" data-copy data-copied="{{ p.t.cite.copied }}">{{ p.t.cite.copy }}</button>
+            <details class="bibtex">
+              <summary>{{ p.t.cite.bibtex }}</summary>
+              <pre lang="{{ c.htmlLang }}">{{ c.bibtex }}</pre>
+            </details>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if p.prev or p.next %}
+    <nav class="paging" aria-label="{{ p.t.paging.label }}">
+      {% if p.prev %}<a class="paging-prev" href="{{ p.prev.href }}" rel="prev"><span class="paging-label">{{ p.t.paging.prev }}</span> <span aria-hidden="true">←</span> <span{% if p.prev.htmlLang %} lang="{{ p.prev.htmlLang }}"{% endif %}>{{ p.prev.text }}</span></a>{% endif %}
+      {% if p.next %}<a class="paging-next" href="{{ p.next.href }}" rel="next"><span class="paging-label">{{ p.t.paging.next }}</span> <span{% if p.next.htmlLang %} lang="{{ p.next.htmlLang }}"{% endif %}>{{ p.next.text }}</span> <span aria-hidden="true">→</span></a>{% endif %}
+    </nav>
+    {% endif %}
+  </article>
+</main>
+{% include "footer.njk" %}
+{% endblock %}

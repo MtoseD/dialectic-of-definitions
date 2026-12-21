@@ -1,0 +1,24 @@
+---
+pagination:
+  data: lexicon.notFound
+  size: 1
+  alias: p
+permalink: "{{ p.file }}"
+eleventyExcludeFromCollections: true
+---
+{% extends "base.njk" %}
+{% block head %}
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block body %}
+<main id="inhalt" class="page minimal-page">
+  <p class="minimal-name sc"><span lang="de-CH">Dialektik der Definitionen</span> · <span lang="en-US">Dialectic of Definitions</span></p>
+  {% for x in p.texts %}
+  <section class="minimal-text" lang="{{ x.t.htmlLang }}">
+    {% if loop.first %}<h1 class="page-title">{{ x.title }}</h1>{% else %}<h2 class="page-title">{{ x.title }}</h2>{% endif %}
+    <div class="prose">{{ x.html | safe }}</div>
+    <p><a href="{{ x.home }}" hreflang="{{ x.t.htmlLang }}">{{ x.t.site }}</a></p>
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}

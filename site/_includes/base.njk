@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ p.meta.htmlLang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{ lexicon.site.cspMeta }}">
+<meta name="referrer" content="no-referrer">
+<title>{{ p.meta.title }}</title>
+<meta name="description" content="{{ p.meta.description }}">
+<meta name="author" content="{{ lexicon.site.author.full }}">
+{% if p.meta.canonical %}
+<link rel="canonical" href="{{ p.meta.canonical }}">
+{% endif %}
+{% for alt in p.meta.alternates %}
+<link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}">
+{% endfor %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ede6d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<script src="{{ '/assets/js/head.js' | asset }}"></script>
+{% block scripts %}{% endblock %}
+<link rel="preload" href="/assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | asset }}">
+<script src="{{ '/assets/js/site.js' | asset }}" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="{{ p.meta.ogType }}">
+<meta property="og:title" content="{{ p.meta.title }}">
+<meta property="og:description" content="{{ p.meta.description }}">
+{% if p.meta.canonical %}
+<meta property="og:url" content="{{ p.meta.canonical }}">
+{% endif %}
+<meta property="og:site_name" content="{{ p.meta.siteName }}">
+<meta property="og:locale" content="{{ p.meta.ogLocale }}">
+<meta property="og:locale:alternate" content="{{ p.meta.ogLocaleAlternate }}">
+<meta property="og:image" content="{{ p.meta.image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{{ lexicon.site.previewImage.width }}">
+<meta property="og:image:height" content="{{ lexicon.site.previewImage.height }}">
+<meta property="og:image:alt" content="{{ p.meta.imageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ p.meta.title }}">
+<meta name="twitter:description" content="{{ p.meta.description }}">
+<meta name="twitter:image" content="{{ p.meta.image }}">
+<meta name="twitter:image:alt" content="{{ p.meta.imageAlt }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+<p class="visually-hidden" id="announce" role="status" aria-live="polite"></p>
+</body>
+</html>

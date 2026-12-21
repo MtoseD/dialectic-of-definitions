@@ -1,0 +1,9 @@
+# Installed and built: made again by npm ci and npm run build.
+node_modules/
+_site/
+
+# Local leftovers
+.DS_Store
+.venv/
+*.log
+
