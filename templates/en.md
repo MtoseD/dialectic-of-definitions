@@ -1,7 +1,6 @@
 ---
 title:
 date: YYYY-MM-DD
-see: []
 ---
 
 <!--
@@ -13,7 +12,6 @@ see: []
          changes, not for typos.
   slug   Optional: keeps the English address if the title changes later,
          e.g. slug: enlightenment
-  see    Related terms by folder name, e.g. [macht, staat]
 
   Leave sections you don't need empty, or delete them. The kind of entry
   follows from the sections that contain text:

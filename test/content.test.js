@@ -93,7 +93,7 @@ test('broken files stop the build with a reason', () => {
     [de('A', `## These\n\n${quote('Mit [[b]] darin.')}`), /not allowed inside quotations/],
     [de('A', '## Synthese\n\nSiehe [[fehlt]].'), /no folder terms\/fehlt/],
     [de('A', '## Synthese\n\nSiehe [[B]].'), /Did you mean \[\[b\]\]/],
-    [de('A', '## Synthese\n\nX.', 'see: [fehlt]\n'), /“see” names “fehlt”/],
+    [de('A', '## Synthese\n\nX.', 'see: [b]\n'), /Unknown field “see”/],
   ];
   for (const [text, pattern] of cases) {
     const result = load({ 'terms/a/de.md': text, 'terms/b/de.md': de('B', '## Synthese\n\nX.') });

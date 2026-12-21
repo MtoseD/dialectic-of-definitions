@@ -1,7 +1,6 @@
 ---
 title: Macht
 date: 2026-12-21
-see: [aufklaerung]
 ---
 
 <!-- Startereintrag: Die Synthese ist ein Entwurf. Vor dem Start in eigene Worte fassen. -->

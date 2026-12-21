@@ -1,5 +1,5 @@
 // npm run test:links: every internal link in the built site leads somewhere.
-// Reads each page in _site, follows href, src and the site's own absolute
+// Reads each page in the upload folder, follows href, src and the site's own absolute
 // addresses (canonical, hreflang, sitemap), resolves them the way the
 // .htaccess does (/de/macht → de/macht.html, /de/ → de/index.html) and checks
 // that a #fragment names an id on the target page. Links to other sites are
@@ -9,9 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SITE } from '../lib/config.js';
 
-const OUT = path.resolve('_site');
+const OUT = path.resolve('upload');
 if (!fs.existsSync(OUT)) {
-  console.error('No _site folder: run “npm run build” first.');
+  console.error('No upload folder: run “npm run build” first.');
   process.exit(1);
 }
 

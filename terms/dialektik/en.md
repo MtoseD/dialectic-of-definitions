@@ -1,7 +1,6 @@
 ---
 title: Dialectic
 date: 2026-12-21
-see: [aufklaerung]
 ---
 
 <!-- Starter entry: the Synthesis is a draft. Put it in your own words before launch. -->

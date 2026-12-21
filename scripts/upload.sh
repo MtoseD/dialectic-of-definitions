@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Uploads the built site (_site) to the web host with lftp. Run by GitHub
-# Actions after every check has passed; see "Upload" in the README.
+# Uploads the built site (the upload folder) to the web host with lftp. Run by GitHub
+# Actions after every check has passed; see "Automatic upload" in the README.
 #
 # Settings come from the environment (repository variables and secrets):
 #   UPLOAD_PROTOCOL   ftps (FTP over TLS, with a password) or sftp (with a key)
@@ -11,7 +11,7 @@
 #   UPLOAD_SSH_KEY    secret, for sftp: the private key
 #   UPLOAD_KNOWN_HOSTS  for sftp: the host's line from known_hosts
 #
-# The folder on the host is made to match _site exactly: files that are no
+# The folder on the host is made to match the upload folder exactly: files that are no
 # longer in the site are deleted there. .well-known (certificates) and the
 # host's own .user.ini are left alone.
 
@@ -27,12 +27,12 @@ set -euo pipefail
 case "$UPLOAD_DIR" in
   "" | "/" | "." | "~" | "/sites" | "/sites/") echo "UPLOAD_DIR “$UPLOAD_DIR” is too broad." >&2; exit 1 ;;
 esac
-[ -f _site/index.html ] && [ -f _site/.htaccess ] || { echo "_site is incomplete; nothing uploaded." >&2; exit 1; }
+[ -f upload/index.html ] && [ -f upload/.htaccess ] || { echo "The upload folder is incomplete; nothing uploaded." >&2; exit 1; }
 
 common='set net:max-retries 3; set net:timeout 30; set cmd:fail-exit yes;'
 mirror="mirror --reverse --delete --no-perms --parallel=4 --verbose=1 \
   --exclude-glob .well-known/ --exclude-glob .user.ini \
-  _site/ \"$UPLOAD_DIR\"; bye"
+  upload/ \"$UPLOAD_DIR\"; bye"
 
 case "$UPLOAD_PROTOCOL" in
   ftps)

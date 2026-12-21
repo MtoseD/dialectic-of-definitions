@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SIZE } from '../lib/config.js';
 
-const OUT = path.resolve('_site');
+const OUT = path.resolve('upload');
 if (!fs.existsSync(OUT)) {
-  console.error('No _site folder: run “npm run build” first.');
+  console.error('No upload folder: run “npm run build” first.');
   process.exit(1);
 }
 
