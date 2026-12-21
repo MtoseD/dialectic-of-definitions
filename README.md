@@ -112,19 +112,22 @@ You need Node.js 26 (see [.nvmrc](.nvmrc)).
 npm ci              # install the build tools (no install scripts run)
 npm run browser     # once: Chrome for the browser tests
 npm run dev         # preview at http://localhost:8080, reloads on every change
-npm run build       # build into _site/
-npm test            # all checks on _site/
+npm run build       # build into upload/
+npm test            # all checks on upload/
 ```
 
 Other commands: `npm run new <folder>` creates a term; `npm run images` redraws the sharing preview and the icons after a design change.
 
 ## Structure
 
+Only `upload/` goes onto the web host. Everything else is the workshop the site is built from.
+
 ```
+upload/                       the finished website, made by npm run build (not in the repository)
 terms/<folder>/de.md, en.md   the terms, one folder each
 pages/method/, pages/404/     the method page and the 404 text, de.md and en.md
-templates/                    templates for new terms
-site/                         page templates (Nunjucks), CSS, JavaScript, fonts, icons
+templates/                    blank forms for new terms
+site/                         the design: page layouts (Nunjucks), CSS, JavaScript, fonts, icons
 lib/                          reading and checking the content, typography, interface texts
 scripts/                      the checks, the upload, helpers
 test/                         tests of the content rules
@@ -133,11 +136,19 @@ test/                         tests of the content rules
 
 Interface texts in both languages live in [lib/i18n.js](lib/i18n.js), and site-wide settings in [lib/config.js](lib/config.js).
 
-## Upload (one-time setup)
+## Publishing by hand (FTP)
+
+1. `npm run build` (it stops with a message if an entry has a mistake).
+2. Connect to the host with an FTP app (Cyberduck, FileZilla) and open the site's folder.
+3. Drag everything *inside* `upload/` into it, keeping the subfolders. Include the hidden file `.htaccess` (in Finder, Cmd + Shift + . shows it).
+
+When a term is deleted or renamed, delete its old `.html` files on the host as well. The automatic upload (next section) does all of this by itself.
+
+## Automatic upload (one-time setup)
 
 The workflow in [.github/workflows/site.yml](.github/workflows/site.yml) checks every push and pull request. It uploads only after a push to `main` that has passed every check, and only once `UPLOAD_HOST` is set. Until then it builds and tests without uploading.
 
-[scripts/upload.sh](scripts/upload.sh) uses lftp. It makes the folder on the host match `_site/` exactly: files no longer in the site are deleted, except `.well-known/` and `.user.ini`. The Infomaniak Starter plan probably offers FTP only, so FTP over TLS is the default; SFTP with a key works where SSH is available.
+[scripts/upload.sh](scripts/upload.sh) uses lftp. It makes the folder on the host match `upload/` exactly: files no longer in the site are deleted, except `.well-known/` and `.user.ini`. The Infomaniak Starter plan probably offers FTP only, so FTP over TLS is the default; SFTP with a key works where SSH is available.
 
 1. In the Infomaniak Manager, create an FTP account limited to the site's folder, and note the FTP server name and the folder.
 2. On GitHub, under *Settings → Secrets and variables → Actions*:

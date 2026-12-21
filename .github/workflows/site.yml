@@ -1,6 +1,6 @@
 # Checks, builds and tests the site on every push and pull request. After a
 # push to main that passes, uploads it to the web host. Nothing is uploaded
-# while the repository variable UPLOAD_HOST is empty (see README → Upload).
+# while the repository variable UPLOAD_HOST is empty (see README → Automatic upload).
 #
 # Actions are pinned to full commit SHAs; Dependabot proposes updates.
 
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
-          path: _site
+          path: upload
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
-          path: _site
+          path: upload
 
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp

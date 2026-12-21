@@ -9,7 +9,7 @@
 // 3. Behaviour: search, filters, the entry language switch, day / night, the
 //    forward from the home address, copying a citation, the 404 page.
 //
-// It serves _site the way the .htaccess does (scripts/lib/serve.js).
+// It serves the upload folder the way the .htaccess does (scripts/lib/serve.js).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,9 +18,9 @@ import puppeteer from 'puppeteer';
 import { serve } from './lib/serve.js';
 import { cspString } from '../lib/config.js';
 
-const OUT = path.resolve('_site');
+const OUT = path.resolve('upload');
 if (!fs.existsSync(OUT)) {
-  console.error('No _site folder: run “npm run build” first.');
+  console.error('No upload folder: run “npm run build” first.');
   process.exit(1);
 }
 

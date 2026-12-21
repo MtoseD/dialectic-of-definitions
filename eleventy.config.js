@@ -1,4 +1,4 @@
-// Eleventy builds the site from site/ into _site/. The entries themselves are
+// Eleventy builds the site from site/ into upload/. The entries themselves are
 // not Eleventy templates: site/_data/lexicon.js reads terms/ and pages/
 // through lib/, and the templates in site/ turn that data into pages.
 
@@ -35,9 +35,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('json', (value) => JSON.stringify(value));
 
   eleventyConfig.setServerOptions({ showVersion: false, domDiff: true });
+  // The preview also copies fonts, styles and images into upload/, so the
+  // folder is always complete, whichever command made it.
+  eleventyConfig.setServerPassthroughCopyBehavior('copy');
 
   return {
-    dir: { input: 'site', includes: '_includes', data: '_data', output: '_site' },
+    dir: { input: 'site', includes: '_includes', data: '_data', output: 'upload' },
     templateFormats: ['njk', '11ty.js'],
     htmlTemplateEngine: 'njk',
   };

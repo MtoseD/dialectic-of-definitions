@@ -16,7 +16,7 @@
     "build": "node scripts/clean.js && eleventy",
     "test": "npm run test:unit && npm run test:html && npm run test:links && npm run test:size && npm run test:browser",
     "test:unit": "node --test test/",
-    "test:html": "html-validate _site",
+    "test:html": "html-validate upload",
     "test:links": "node scripts/check-links.js",
     "test:size": "node scripts/check-size.js",
     "test:browser": "node scripts/check-browser.js",

@@ -1,4 +1,4 @@
-// A small static server for the tests and the image script. It serves _site
+// A small static server for the tests and the image script. It serves the upload folder
 // the way the .htaccess does on Infomaniak: /de/aufklaerung → de/aufklaerung.html,
 // /de → /de/, unknown addresses → 404.html, with the same security headers.
 
