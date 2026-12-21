@@ -1,7 +1,6 @@
 ---
 title:
 date: JJJJ-MM-TT
-see: []
 ---
 
 <!--
@@ -11,7 +10,6 @@ see: []
   title  Der Begriff auf Deutsch, z. B. Aufklärung
   date   Datum dieser Fassung, z. B. 2026-12-21. Neu setzen, wenn sich die
          Bedeutung ändert, nicht bei Tippfehlern.
-  see    Verwandte Begriffe nach Ordnername, z. B. [macht, staat]
 
   Nicht benötigte Abschnitte leer lassen oder löschen. Die Art des Eintrags
   ergibt sich aus den Abschnitten mit Text:

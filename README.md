@@ -24,7 +24,6 @@ A file looks like this:
 ---
 title: Macht
 date: 2026-12-21
-see: [aufklaerung]
 ---
 
 ## These
@@ -46,7 +45,6 @@ Macht ist die Fähigkeit, das Handeln anderer zu bestimmen …
 |---|---|
 | `title` | The term as it appears on the page. Required. |
 | `date` | The date of this version, `YYYY-MM-DD`. Required. Change it when the meaning changes, not for typos. It appears in the citation. |
-| `see` | Related terms, as folder names, listed under *Siehe auch / See also*. Optional. The lists in `de.md` and `en.md` are combined. |
 | `slug` | English file only. Fixes the English address. Without it, the address comes from the English title (`Public sphere` → `/en/public-sphere`). Set it before changing a published English title, so that old links keep working. |
 
 **Sections.** German files use `## These`, `## Antithese`, `## Synthese` and `## Warum diese`. English files use `## Thesis`, `## Antithesis`, `## Synthesis` and `## Why this one`. The sections that contain text decide the kind of entry:

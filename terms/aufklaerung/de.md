@@ -1,7 +1,6 @@
 ---
 title: Aufklärung
 date: 2026-12-21
-see: [macht]
 ---
 
 <!-- Startereintrag: Die Synthese ist ein Entwurf. Vor dem Start in eigene Worte fassen. -->

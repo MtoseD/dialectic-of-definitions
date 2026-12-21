@@ -80,18 +80,6 @@ eleventyExcludeFromCollections: true
     </section>
     {% endfor %}
 
-    {% if p.see.length %}
-    <section class="row see-also">
-      <div class="label-col"><h2 class="label-title">{{ p.t.labels.see }}</h2></div>
-      <div class="text-col">
-        <ul class="see-list">
-          {% for s in p.see %}
-          <li><a href="{{ s.href }}"{% if s.htmlLang %} lang="{{ s.htmlLang }}"{% endif %}>{{ s.text }}</a>{% if s.note %} <span class="see-note">{{ s.note }}</span>{% endif %}<span class="print-url"> ({{ s.print }})</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-    {% endif %}
 
     <section class="row cite">
       <div class="label-col"><h2 class="label-title">{{ p.t.labels.cite }}</h2></div>
